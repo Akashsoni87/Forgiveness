@@ -70,7 +70,7 @@ body.b7::before{background-image:linear-gradient(135deg,#355c7d,#6c5b7b,#c06c84,
 </style>
 </head>
 <body class="b0">
-<audio id="loveBackgroundMusic" autoplay muted="false" preload="auto" loop playsinline src="https://upload.wikimedia.org/wikipedia/commons/1/12/03may2020-tobefree.mp3"></audio>
+<audio id="loveBackgroundMusic" autoplay preload="auto" loop playsinline src="https://upload.wikimedia.org/wikipedia/commons/1/12/03may2020-tobefree.mp3"></audio>
 <div id="loveMusicCredit">Piano: Tobias Frei · <a href="https://commons.wikimedia.org/wiki/File:03may2020-tobefree.mp3" target="_blank" rel="noopener">source</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
 <div id="bgph"><i></i><i></i></div><canvas id="c"></canvas><div id="bar"></div>
 <main><div id="card" class="in">
@@ -181,18 +181,24 @@ show(0);
 
 <script>
 (function(){
- var audio=document.getElementById('loveBackgroundMusic');
- if(!audio)return;
- audio.volume=0.32;
- audio.autoplay=true;
- var startMusic=function(){
-  var attempt=audio.play();
-  if(attempt&&attempt.catch)attempt.catch(function(){
-   /* Browsers may block audible autoplay until the visitor interacts with the page. */
+  var audio=document.getElementById('loveBackgroundMusic');
+  if(!audio)return;
+  audio.volume=0.32;
+  audio.loop=true;
+  audio.autoplay=true;
+  audio.muted=false;
+  function startMusic(){
+    if(!audio.paused)return;
+    var attempt=audio.play();
+    if(attempt&&attempt.catch)attempt.catch(function(){});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startMusic,{once:true});
+  else startMusic();
+  window.addEventListener('pageshow',startMusic);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)startMusic();});
+  ['pointerdown','keydown','touchstart'].forEach(function(eventName){
+    document.addEventListener(eventName,startMusic,{once:true,passive:true});
   });
- };
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startMusic,{once:true});
- else startMusic();
 })();
 </script>
 </body>
