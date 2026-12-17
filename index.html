@@ -65,14 +65,12 @@ body.b7::before{background-image:linear-gradient(135deg,#355c7d,#6c5b7b,#c06c84,
 .gal .pol img{width:100%;max-width:none;max-height:none;height:150px;object-fit:cover;object-position:50% 25%}
 .gal .pol:nth-child(even){animation-delay:-2s}
 
-#loveMusicBtn{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:20;padding:10px 16px;font-size:14px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);box-shadow:0 4px 18px rgba(0,0,0,.2);backdrop-filter:blur(10px)}
 #loveMusicCredit{position:fixed;right:10px;bottom:8px;z-index:19;color:rgba(255,255,255,.75);font:10px/1.4 system-ui,sans-serif;text-decoration:none;text-shadow:0 1px 4px #000}
 #loveMusicCredit a{color:inherit;text-decoration:underline}
 </style>
 </head>
 <body class="b0">
-<button id="loveMusicBtn" type="button" aria-label="Play background piano music">♫ Play music</button>
-<audio id="loveBackgroundMusic" preload="none" loop playsinline src="https://upload.wikimedia.org/wikipedia/commons/1/12/03may2020-tobefree.mp3"></audio>
+<audio id="loveBackgroundMusic" autoplay muted="false" preload="auto" loop playsinline src="https://upload.wikimedia.org/wikipedia/commons/1/12/03may2020-tobefree.mp3"></audio>
 <div id="loveMusicCredit">Piano: Tobias Frei · <a href="https://commons.wikimedia.org/wiki/File:03may2020-tobefree.mp3" target="_blank" rel="noopener">source</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
 <div id="bgph"><i></i><i></i></div><canvas id="c"></canvas><div id="bar"></div>
 <main><div id="card" class="in">
@@ -184,16 +182,17 @@ show(0);
 <script>
 (function(){
  var audio=document.getElementById('loveBackgroundMusic');
- var button=document.getElementById('loveMusicBtn');
- if(!audio||!button)return;
+ if(!audio)return;
  audio.volume=0.32;
- button.addEventListener('click',function(){
-  if(audio.paused){
-   var p=audio.play();
-   if(p&&p.then)p.then(function(){button.textContent='♫ Music on';button.setAttribute('aria-label','Turn background music off')}).catch(function(){button.textContent='Tap to play music';});
-  }else{audio.pause();button.textContent='♫ Play music';button.setAttribute('aria-label','Play background piano music');}
- });
- audio.addEventListener('error',function(){button.textContent='♫ Music unavailable';});
+ audio.autoplay=true;
+ var startMusic=function(){
+  var attempt=audio.play();
+  if(attempt&&attempt.catch)attempt.catch(function(){
+   /* Browsers may block audible autoplay until the visitor interacts with the page. */
+  });
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startMusic,{once:true});
+ else startMusic();
 })();
 </script>
 </body>
