@@ -19,7 +19,7 @@ body.b5::before{background-image:linear-gradient(135deg,#ff6a95,#c471ed,#ff9a9e,
 canvas{position:fixed;inset:0;z-index:-1;pointer-events:none}
 body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(circle at 20% 25%,rgba(255,105,180,.38),transparent 42%),radial-gradient(circle at 82% 72%,rgba(170,110,255,.34),transparent 46%),radial-gradient(circle at 55% 105%,rgba(255,140,120,.3),transparent 40%);animation:gl 9s ease-in-out infinite alternate}
 @keyframes gl{from{transform:scale(1) translateY(0);opacity:.7}to{transform:scale(1.25) translateY(-3%);opacity:1}}
-#mu{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:5;padding:8px 13px;font-size:18px}
+
 #bar{position:fixed;top:env(safe-area-inset-top,0);left:0;height:4px;background:linear-gradient(90deg,#ff8fab,#fff);width:0;transition:width .8s}
 main{height:100%;display:flex;align-items:center;justify-content:center;padding:18px;padding-top:calc(90px + env(safe-area-inset-top,0px))}
 #card{max-width:480px;width:100%;max-height:100%;overflow-y:auto;text-align:center;padding:30px 22px;border-radius:28px;background:rgba(255,255,255,.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.3);box-shadow:0 12px 50px rgba(0,0,0,.4)}
@@ -58,9 +58,7 @@ body.b7::before{background-image:linear-gradient(135deg,#355c7d,#6c5b7b,#c06c84,
 .gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 18px;margin:0 -8px}
 .gal .pol{flex:0 0 auto;scroll-snap-align:center;color:#a1274f;font-size:13px;text-align:center;font-weight:600}
 .gal .pol img{max-height:36vh;max-width:200px;margin-bottom:6px}
-#ytw{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:8px;width:150px;height:84px;border-radius:16px;overflow:hidden;z-index:5;border:1.5px solid rgba(255,255,255,.45);box-shadow:0 0 22px rgba(255,105,180,.55);background:#1b0f2b}
-#ytw iframe{width:100%;height:100%;border:0}
-#ytf{display:none;position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:10px;z-index:6;color:#fff;font-size:13px;font-weight:600;text-decoration:none;padding:9px 15px;border-radius:999px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+
 #tx{white-space:pre-line}
 .gal{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;overflow:visible;scroll-snap-type:none;padding:10px 2px 14px;margin:0}
 .gal .pol{margin:0;width:100%;font-size:12px;line-height:1.35}
@@ -69,7 +67,7 @@ body.b7::before{background-image:linear-gradient(135deg,#355c7d,#6c5b7b,#c06c84,
 </style>
 </head>
 <body class="b0">
-<div id="bgph"><i></i><i></i></div><div id="ytw"><div id="yt"></div></div><a id="ytf" href="https://youtube.com/shorts/lqlqRmumEOs" target="_blank" rel="noopener">🎵 Gaana sunein ▶</a><canvas id="c"></canvas><div id="bar"></div><button id="mu" class="alt" aria-label="music on or off">🔇</button>
+<div id="bgph"><i></i><i></i></div><canvas id="c"></canvas><div id="bar"></div>
 <main><div id="card" class="in">
 <span id="em"></span><div id="ph"></div><h1 id="ti"></h1><div id="tx"></div><div id="ex"></div>
 <div class="row" id="rw"></div>
@@ -98,10 +96,10 @@ var S=[
 {b:4,m:'fire',e:'✨',t:'Ek promise, dil se',x:'Is dil ko dabaye rakho, jab tak ye poora na bhar jaye.',k:'hold',n:'Aage'},
 {b:5,m:'hearts',e:'🌷',p:1,t:'Tum meri sabse badi dua ho',x:'Tum jaisi ho, waisi hi mujhe sabse pyaari ho. Meri zindagi me rehne ke liye, mujhe sambhalne ke liye, dil se thank you.',n:'Aakhri page 💖'},
 {id:'ch',b:5,m:'hearts',e:'🥹',t:'Main hamesha tumhara khayal rakhunga, aur kabhi tumhe dhoka nahi dunga.',x:'Ye sirf likha hua nahi, ye mera wada hai. Tum jab ready ho, tab bas bata dena. Main intezaar karunga.',k:'ch'},
-{id:'L',v:'nw5k9SUWkfA',b:6,m:'hearts',e:'💌',p:3,t:'Please read this 💌',x:'I love you much and much, Sumni. Main ankhen kholta hu to tumhe dekhna chahta hu, ankhen band karta hu to bhi tumhe hi dekhna chahta hu. Pyaar to sab karte hain Sumni, par mere jaisa koi nahi kar sakta, kyonki har kisi ke paas tum jo nahi ho. Main tumhe khona nahi chahta Sumni. Main tumhe zindagi bhar pyaar karunga, marte dam tak karunga, aur marne ke baad bhi. Main tum bankar rehna chahta hu, aur tumhare saath rehna chahta hu.',n:'Aage 💞',go:'Q'},
-{id:'W',v:'nw5k9SUWkfA',b:1,m:'fire',e:'🤍',p:2,t:'Main hamesha intezaar karunga',x:'Khayalon me tum rehti ho. Subah ankhen kholte hi tum dikhti ho, raat ankh band hote hi tum dikhti ho. Please, apne is Akash ko maaf kar do, please… 🥺',n:'Aage 🤍',go:'F',set:'wait'},
+{id:'L',b:6,m:'hearts',e:'💌',p:3,t:'Please read this 💌',x:'I love you much and much, Sumni. Main ankhen kholta hu to tumhe dekhna chahta hu, ankhen band karta hu to bhi tumhe hi dekhna chahta hu. Pyaar to sab karte hain Sumni, par mere jaisa koi nahi kar sakta, kyonki har kisi ke paas tum jo nahi ho. Main tumhe khona nahi chahta Sumni. Main tumhe zindagi bhar pyaar karunga, marte dam tak karunga, aur marne ke baad bhi. Main tum bankar rehna chahta hu, aur tumhare saath rehna chahta hu.',n:'Aage 💞',go:'Q'},
+{id:'W',b:1,m:'fire',e:'🤍',p:2,t:'Main hamesha intezaar karunga',x:'Khayalon me tum rehti ho. Subah ankhen kholte hi tum dikhti ho, raat ankh band hote hi tum dikhti ho. Please, apne is Akash ko maaf kar do, please… 🥺',n:'Aage 🤍',go:'F',set:'wait'},
 {id:'Q',b:2,m:'petals',e:'🥺',t:'Please, mujhe maaf kar do',x:'Meri galti ke liye dil se maafi. Kya tum apne is Akash ko maaf kar sakti ho?',k:'Q'},
-{id:'F',v:'cUmUOb7j3dc',b:5,m:'hearts',e:'📸',t:'Meri sabse pyaari yaadein',x:'Tumhari har tasveer me ek alag roshni hai. Tum phool jaisi khilti ho, chaand jaisi shaant ho, aur meri zindagi ki sabse khoobsurat sachchai ho.',k:'F'}
+{id:'F',b:5,m:'hearts',e:'📸',t:'Meri sabse pyaari yaadein',x:'Tumhari har tasveer me ek alag roshni hai. Tum phool jaisi khilti ho, chaand jaisi shaant ho, aur meri zindagi ki sabse khoobsurat sachchai ho.',k:'F'}
 ];
 var i=0,P=[],stars=[],mode='stars',tmr,unlocked=false;
 for(var s=0;s<110;s++)stars.push({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.3,p:Math.random()*6});
@@ -131,25 +129,6 @@ function burst(){for(var k=0;k<90;k++){var a=Math.random()*6.28,v=3+Math.random(
  add(['💖','💗','✨','🌸','💞'][k%5],{x:W/2,y:H/2,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,g:.12,l:110,s:16+Math.random()*20})}
  try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(e){}}
 var $=function(id){return document.getElementById(id)},tx=$('tx'),rw=$('rw'),ex=$('ex');
-var VID='lqlqRmumEOs',yt=null,ytOk=false,mOn=false,want=false;
-(function(){var t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t)})();
-window.onYouTubeIframeAPIReady=function(){yt=new YT.Player('yt',{width:'100%',height:'100%',videoId:VID,playerVars:{playsinline:1,loop:1,playlist:VID,rel:0,modestbranding:1},events:{onReady:function(){ytOk=true;if(!mp3Seen){$('ytw').style.display='block';$('ytf').style.display='none'}if(want&&!useMp3)yPlay()},onError:function(e){fb('error '+e.data)},onStateChange:function(e){if(e.data===1){mOn=true;$('mu').textContent='🔊'}if(e.data===2){mOn=false;$('mu').textContent='🔇'}if(e.data===0){try{yt.seekTo(0);yt.playVideo()}catch(x){}}}}})};
-function yPlay(){try{yt.setVolume(85);yt.playVideo()}catch(e){}}
-function mus(){want=true;if(ytOk)go2()}
-var cur=VID,userPaused=false;
-var MP3={'lqlqRmumEOs':'song1.mp3','nw5k9SUWkfA':'song2.mp3','cUmUOb7j3dc':'song3.mp3'},au=new Audio(),useMp3=true,mp3Seen=false;
-au.loop=true;au.preload='auto';au.src=MP3[VID];
-function go2(){if(useMp3){var r=au.play();if(r&&r.catch)r.catch(function(e){if(e&&e.name==='NotAllowedError')return;useMp3=false;if(ytOk)yPlay()})}else yPlay()}
-au.addEventListener('playing',function(){mOn=true;$('mu').textContent='🔊'});
-au.addEventListener('pause',function(){mOn=false;$('mu').textContent='🔇'});
-au.addEventListener('canplay',function(){mp3Seen=true;useMp3=true;$('ytw').style.display='none';$('ytf').style.display='none'});
-au.addEventListener('error',function(){useMp3=false;mp3Seen=false;if(want&&!userPaused&&ytOk)try{yt.loadVideoById(cur)}catch(e){}});
-function fb(c){if(mp3Seen)return;$('ytw').style.display='none';var f=$('ytf');f.textContent='🎵 Gaana sunein ▶ ('+(c||'?')+')';f.style.display='block'}
-setTimeout(function(){if(!ytOk)fb('not loaded')},7000);
-function playSong(id){if(id===cur)return;cur=id;$('ytf').href='https://youtu.be/'+id;useMp3=true;try{if(yt)yt.pauseVideo()}catch(e){}au.src=MP3[id];
- if(!userPaused){var r=au.play();if(r&&r.catch)r.catch(function(e){if(e&&e.name==='NotAllowedError')return;useMp3=false;try{yt.loadVideoById(id)}catch(x){}})}}
-$('mu').onclick=function(){if(!ytOk&&!mp3Seen)return;if(mOn){userPaused=true;try{au.pause()}catch(e){}try{yt.pauseVideo()}catch(e){}}else{userPaused=false;go2()}};
-document.addEventListener('click',function(){want=true;if((ytOk||mp3Seen||useMp3)&&!mOn&&!userPaused)go2()});
 var skipFn=null;
 function typeIt(t,done){clearInterval(tmr);tx.textContent='';tx.className='caret';var k=0,fin=function(){clearInterval(tmr);tx.textContent=t;tx.className='';skipFn=null;done&&done()};
  skipFn=fin;tmr=setInterval(function(){tx.textContent=t.slice(0,++k);if(k>=t.length)fin()},t.length>250?20:30)}
@@ -158,7 +137,7 @@ function btn(label,cls,fn){var b=document.createElement('button');b.textContent=
 var ans='';
 function goId(id){for(var q=0;q<S.length;q++)if(S[q].id===id){show(q);return}}
 function galH(){var h='<div class="gal">';IMG.forEach(function(u,n){h+='<div class="pol"><img alt="" src="'+u+'"><div>'+CAP[n]+'</div></div>'});return h+'</div>'}
-function show(k){var d=S[k];i=k;if(d.v)playSong(d.v);if(k>0){want=true;if((ytOk||mp3Seen||useMp3)&&!mOn&&!userPaused)go2()}document.body.className='b'+d.b;mode=d.m;
+function show(k){var d=S[k];i=k;document.body.className='b'+d.b;mode=d.m;
  var c=$('card');c.classList.remove('in');void c.offsetWidth;c.classList.add('in');
  $('em').textContent=d.e;$('ti').textContent=d.t;
  $('ph').innerHTML=d.p!=null?'<div class="pol"><img alt="" src="'+IMG[d.p]+'"></div>':'';
